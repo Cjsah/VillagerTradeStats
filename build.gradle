@@ -1,5 +1,5 @@
 plugins {
-	id 'net.fabricmc.fabric-loom' version '1.17-SNAPSHOT'
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
 	id 'maven-publish'
 }
 
@@ -8,6 +8,13 @@ group = project.maven_group
 
 base {
 	archivesName = project.archives_base_name
+}
+
+loom {
+	runConfigs.client {
+		def proArgs = ["--username", "Dev"]
+		programArgs proArgs
+	}
 }
 
 repositories {
